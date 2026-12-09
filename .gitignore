@@ -1,0 +1,7 @@
+data/graphs/
+data/instances/
+data/instances_partial/
+table_outputs/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,24 @@
+{
+  "dynamic_orders": true,
+  "traffic": true,
+  "soc_charging": true,
+  "replanning_scope": "global",
+  "typed_as": "literature-based adaptation",
+  "category": "traditional EVRP search",
+  "params": {
+    "removal": [
+      "random",
+      "shaw"
+    ],
+    "repair": "regret-2",
+    "recharging": "partial"
+  },
+  "name": "pr_alns",
+  "common_interface": {
+    "frozen_prefix": true,
+    "deferral_rejection_accounting": true,
+    "shared_route_propagator": true,
+    "shared_scoring": true,
+    "verification": "constraint checks on every candidate"
+  }
+}

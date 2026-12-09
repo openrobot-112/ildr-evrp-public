@@ -1,0 +1,24 @@
+{
+  "dynamic_orders": true,
+  "traffic": true,
+  "soc_charging": true,
+  "replanning_scope": "global",
+  "typed_as": "literature-based adaptation",
+  "category": "time-dependent EVRP",
+  "params": {
+    "removal": [
+      "random",
+      "shaw"
+    ],
+    "repair": "regret-2",
+    "charging": "SOC-dependent duration"
+  },
+  "name": "td_evrptw_alns",
+  "common_interface": {
+    "frozen_prefix": true,
+    "deferral_rejection_accounting": true,
+    "shared_route_propagator": true,
+    "shared_scoring": true,
+    "verification": "constraint checks on every candidate"
+  }
+}

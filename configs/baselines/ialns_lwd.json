@@ -1,0 +1,20 @@
+{
+  "dynamic_orders": true,
+  "traffic": true,
+  "soc_charging": true,
+  "replanning_scope": "global",
+  "typed_as": "literature-based adaptation",
+  "category": "specialized ALNS",
+  "params": {
+    "soft_time_windows": true,
+    "load_dependent_discharge": true
+  },
+  "name": "ialns_lwd",
+  "common_interface": {
+    "frozen_prefix": true,
+    "deferral_rejection_accounting": true,
+    "shared_route_propagator": true,
+    "shared_scoring": true,
+    "verification": "constraint checks on every candidate"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "dynamic_orders": true,
+  "traffic": "partial",
+  "soc_charging": true,
+  "replanning_scope": "single insertion",
+  "typed_as": "literature-based adaptation",
+  "category": "online heuristic",
+  "params": {
+    "no_training": true
+  },
+  "name": "greedy_feasible_insertion",
+  "common_interface": {
+    "frozen_prefix": true,
+    "deferral_rejection_accounting": true,
+    "shared_route_propagator": true,
+    "shared_scoring": true,
+    "verification": "constraint checks on every candidate"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dynamic_orders": true,
+  "traffic": true,
+  "soc_charging": true,
+  "replanning_scope": "global",
+  "typed_as": "literature-based adaptation",
+  "category": "robust optimization",
+  "params": {
+    "scenarios": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "warm_start": "incumbent"
+  },
+  "name": "aro_blsa",
+  "common_interface": {
+    "frozen_prefix": true,
+    "deferral_rejection_accounting": true,
+    "shared_route_propagator": true,
+    "shared_scoring": true,
+    "verification": "constraint checks on every candidate"
+  }
+}

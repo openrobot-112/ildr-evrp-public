@@ -1,0 +1,53 @@
+{
+  "_comment": "Parameters that instantiate Sections 3.3 to 3.6. Values are those reported in the manuscript.",
+  "trigger": {
+    "delay_risk_normaliser_min": 30.0,
+    "soc_risk_normaliser": 0.10,
+    "weights": {"delay": 0.40, "soc": 0.35, "order": 0.25},
+    "soft_threshold": 0.25,
+    "cooldown_s": 180,
+    "aggregation_window_s": 30
+  },
+  "compatibility": {
+    "weights": {"detour": 0.40, "temporal": 0.25, "energy": 0.20, "capacity": 0.15},
+    "normalisers": {"detour_km": 10.0, "temporal_min": 30.0, "energy_kwh": 10.0}
+  },
+  "affected_set": {
+    "vehicle_cap": "max(1, min(8, ceil(0.30 * M)))",
+    "order_cap": "max(1, min(30, ceil(0.25 * N)))",
+    "initial_release": "ceil(cap / 2)",
+    "expansion_step": {"vehicles": 2, "orders": 5},
+    "expansion_after_consecutive_failures": 3
+  },
+  "alns": {
+    "iterations": 1200,
+    "removal_fraction_uniform": [0.12, 0.28],
+    "initial_temperature": 0.12,
+    "cooling": 0.995,
+    "operator_weight_rate": 0.20
+  },
+  "objective": {
+    "reference_plan": "single pre-event greedy insertion per instance",
+    "normalisers": {"distance_km": "max(1, D_ref)", "energy_kwh": "max(1, E_ref)", "delay_min": "30 * max(1, N_released)"},
+    "weights": {"distance": 0.25, "energy": 0.35, "delay": 0.40},
+    "penalties": {"rejection": 10.0, "deferral": 2.0},
+    "disruption_weights": {"transfer": 0.40, "edge": 0.35, "vehicle": 0.25},
+    "band": 0.03
+  },
+  "timing": {
+    "protocol": "unrestricted in the reported comparisons",
+    "search_limit": {"iterations": 1200, "wall_clock_cap": null},
+    "response_target_s": {"LaDe-EV": 3.0, "Amazon-LMRRC-EV": 3.0, "LargeST-Traffic-EV": 8.0},
+    "local_phase_max_fraction": 0.60,
+    "validation_reserve_fraction": 0.05
+  },
+  "communication": {
+    "sampling_s": {"gnss": 5, "soc": 10, "station": 30, "traffic": 300, "orders": "on arrival"},
+    "watermark_s": 5,
+    "latency_ms": {"distribution": "lognormal", "median": 250, "p95": 900},
+    "packet_loss": 0.01,
+    "noise": {"gnss_m": 5.0, "soc": 0.01},
+    "stale_limits_s": {"gnss": 15, "soc": 30, "station": 90},
+    "transport": "MQTT QoS 1 to an edge validator, versioned snapshot to the scheduler"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_comment": "Parameters that instantiate Section 4.1.1. Every value here is quoted in the manuscript.",
+  "generator_seed": 20261020,
+  "split_seed": 20261021,
+  "repetition_seeds": [1001, 1030],
+  "datasets": {
+    "LaDe-EV":            {"source": "LaDe",      "orders_mean": 420, "orders_sd": 136, "vehicles_mean": 26, "vehicles_sd": 8, "stations_mean": 12, "stations_sd": 4, "dynamic_order_ratio": 0.24, "n_instances": 1080, "split": [648, 216, 216]},
+    "Amazon-LMRRC-EV":    {"source": "Amazon-LMRRC", "orders_mean": 138, "orders_sd": 42, "vehicles_mean": 12, "vehicles_sd": 3, "stations_mean": 8,  "stations_sd": 2, "dynamic_order_ratio": 0.20, "n_instances": 918,  "split": [550, 184, 184]},
+    "LargeST-Traffic-EV": {"source": "LargeST",   "orders_mean": 760, "orders_sd": 215, "vehicles_mean": 42, "vehicles_sd": 11, "stations_mean": 18, "stations_sd": 6, "dynamic_order_ratio": 0.18, "n_instances": 720,  "split": [432, 144, 144]}
+  },
+  "fleet": {
+    "payload_kg": 800.0,
+    "battery_kwh": 60.0,
+    "soc_initial_uniform": [0.65, 0.95],
+    "soc_min": 0.10,
+    "charger_kw": 50.0,
+    "charging_efficiency": 0.92,
+    "taper_breakpoint_soc": 0.80,
+    "taper_power_multiplier": 0.60,
+    "plugs_per_station": 2
+  },
+  "energy_model": {
+    "a_kwh_per_km": 0.16,
+    "b_kwh_per_km_kg": 0.00009,
+    "c_kwh_per_km": 0.025,
+    "aux_kw": 0.0,
+    "note": "Eq. (3); congestion excess normalised by free-flow time."
+  },
+  "orders": {
+    "demand_lognormal_log_scale": [2.4, 0.6],
+    "demand_clip_kg": [1.0, 40.0],
+    "service_uniform_s": [120, 300],
+    "time_window_width_uniform_min": [60, 120],
+    "grace_period_min": 30
+  },
+  "network": {
+    "k_nearest": 8,
+    "circuity_factor": 1.25,
+    "nominal_speed_km_h": 30.0,
+    "projection": "source CRS converted to WGS84 where documented"
+  },
+  "stations": {
+    "placement": "k-medoids on customer coordinates",
+    "initial_occupancy_probability": 0.25,
+    "initial_remaining_min_uniform": [5, 20]
+  },
+  "events": {
+    "horizon_h": 8,
+    "dynamic_release_window_fraction": 0.70,
+    "traffic_events_per_hour": {"low": 1, "medium": 3, "high": 6},
+    "traffic_duration_min_uniform": [10, 30],
+    "traffic_multiplier_by_severity": {"low": [1.2, 1.5], "medium": [1.5, 2.0], "high": [2.0, 3.0]},
+    "traffic_arc_share_by_severity": {"low": 0.05, "medium": 0.15, "high": 0.40},
+    "soc_events_per_vehicle_day": {"low": 0.5, "medium": 1.0, "high": 2.0},
+    "soc_drop_abs_by_severity": {"low": [0.02, 0.05], "medium": [0.05, 0.10], "high": [0.10, 0.20]}
+  },
+  "splits": {"train": 0.6, "validation": 0.2, "test": 0.2, "group_by": "route_day", "order": "chronological"}
+}

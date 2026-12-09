@@ -1,0 +1,26 @@
+{
+  "dynamic_orders": true,
+  "traffic": true,
+  "soc_charging": true,
+  "replanning_scope": "global",
+  "typed_as": "literature-based adaptation",
+  "category": "learning-guided ALNS",
+  "params": {
+    "policy": "destroy/repair/charging selection",
+    "epochs": 120,
+    "batch": 256,
+    "lr": 0.0001,
+    "seeds": [
+      1001,
+      1030
+    ]
+  },
+  "name": "drl_alns",
+  "common_interface": {
+    "frozen_prefix": true,
+    "deferral_rejection_accounting": true,
+    "shared_route_propagator": true,
+    "shared_scoring": true,
+    "verification": "constraint checks on every candidate"
+  }
+}

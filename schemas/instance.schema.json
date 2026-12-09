@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ILDR-EVRP dynamic instance",
+  "type": "object",
+  "required": ["instance_id", "dataset", "generator_seed", "horizon_s", "depot", "vehicles", "stations", "orders", "events", "network"],
+  "properties": {
+    "instance_id": {"type": "string"},
+    "dataset": {"enum": ["LaDe-EV", "Amazon-LMRRC-EV", "LargeST-Traffic-EV"]},
+    "source": {"enum": ["demo", "LaDe", "Amazon-LMRRC", "LargeST"]},
+    "generator_seed": {"type": "integer"},
+    "route_day": {"type": "string"},
+    "severity": {"enum": ["low", "medium", "high"]},
+    "horizon_s": {"type": "integer", "minimum": 1},
+    "depot": {
+      "type": "object",
+      "required": ["id", "lat", "lon"],
+      "properties": {"id": {"type": "string"}, "lat": {"type": "number"}, "lon": {"type": "number"}}
+    },
+    "vehicles": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "capacity_kg", "battery_kwh", "soc0", "soc_min"],
+        "properties": {
+          "id": {"type": "string"},
+          "start_node": {"type": "string"},
+          "capacity_kg": {"type": "number", "exclusiveMinimum": 0},
+          "battery_kwh": {"type": "number", "exclusiveMinimum": 0},
+          "soc0": {"type": "number", "minimum": 0, "maximum": 1},
+          "soc_min": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "node", "plugs", "power_kw", "efficiency"],
+        "properties": {
+          "id": {"type": "string"}, "node": {"type": "string"},
+          "lat": {"type": "number"}, "lon": {"type": "number"},
+          "plugs": {"type": "integer", "minimum": 1},
+          "power_kw": {"type": "number", "exclusiveMinimum": 0},
+          "efficiency": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+          "taper_breakpoint_soc": {"type": "number"},
+          "taper_power_multiplier": {"type": "number"},
+          "initial_occupancy": {"type": "array"}
+        }
+      }
+    },
+    "orders": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "node", "demand_kg", "service_s", "tw_min", "release_s", "dynamic"],
+        "properties": {
+          "id": {"type": "string"}, "node": {"type": "string"},
+          "lat": {"type": "number"}, "lon": {"type": "number"},
+          "demand_kg": {"type": "number", "exclusiveMinimum": 0},
+          "service_s": {"type": "integer", "minimum": 0},
+          "tw_min": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+          "release_s": {"type": "integer", "minimum": 0},
+          "dynamic": {"type": "boolean"},
+          "grace_min": {"type": "number"}
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["t_s", "type"],
+        "properties": {
+          "t_s": {"type": "integer"},
+          "type": {"enum": ["traffic", "soc"]},
+          "duration_s": {"type": "integer"},
+          "multiplier": {"type": "number"},
+          "arcs": {"type": "array"},
+          "vehicle": {"type": "string"},
+          "drop": {"type": "number"}
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": {"type": "array", "items": {"type": "string"}},
+        "edges": {"type": "array", "items": {"type": "object", "required": ["u", "v", "km"]}},
+        "circuity_factor": {"type": "number"},
+        "nominal_speed_km_h": {"type": "number"}
+      }
+    }
+  }
+}

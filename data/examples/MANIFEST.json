@@ -1,0 +1,153 @@
+{
+ "selection_rule": "sha256(instance_id) ascending within each severity stratum, quota = per_dataset / strata",
+ "per_dataset": 3,
+ "generator_seed": 20261020,
+ "stratified": true,
+ "instances": [
+  {
+   "instance_id": "Amazon-LMRRC-EV/Amazon-LMRRC-EV-D001/high",
+   "dataset": "Amazon-LMRRC-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 149,
+    "orders_dynamic": 30,
+    "vehicles": 15,
+    "stations": 11,
+    "traffic_events": 56,
+    "soc_events": 28
+   },
+   "file": "instances/Amazon-LMRRC-EV__Amazon-LMRRC-EV_Amazon-LMRRC-EV-D001_high.json.gz",
+   "sha256": "74a45d28a7a45c844791f71a2d819b202785b6d4774f20fae73a082aa15eb3b3"
+  },
+  {
+   "instance_id": "Amazon-LMRRC-EV/Amazon-LMRRC-EV-D002/high",
+   "dataset": "Amazon-LMRRC-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 146,
+    "orders_dynamic": 29,
+    "vehicles": 11,
+    "stations": 8,
+    "traffic_events": 53,
+    "soc_events": 22
+   },
+   "file": "instances/Amazon-LMRRC-EV__Amazon-LMRRC-EV_Amazon-LMRRC-EV-D002_high.json.gz",
+   "sha256": "5fce06f7ac56bad34680c259c777f6a615398736e78e48bcf4c12f1b28b264aa"
+  },
+  {
+   "instance_id": "Amazon-LMRRC-EV/Amazon-LMRRC-EV-D003/high",
+   "dataset": "Amazon-LMRRC-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 137,
+    "orders_dynamic": 27,
+    "vehicles": 14,
+    "stations": 7,
+    "traffic_events": 54,
+    "soc_events": 23
+   },
+   "file": "instances/Amazon-LMRRC-EV__Amazon-LMRRC-EV_Amazon-LMRRC-EV-D003_high.json.gz",
+   "sha256": "c4cc92627d22cd3be0fa01f7f7028cfc74639aad825125bebadba8a8895b74ad"
+  },
+  {
+   "instance_id": "LaDe-EV/LaDe-EV-D001/high",
+   "dataset": "LaDe-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 437,
+    "orders_dynamic": 105,
+    "vehicles": 29,
+    "stations": 12,
+    "traffic_events": 51,
+    "soc_events": 55
+   },
+   "file": "instances/LaDe-EV__LaDe-EV_LaDe-EV-D001_high.json.gz",
+   "sha256": "ed2f92906b78ca7d7e2fafb9f28b6da5d0df69a4a4407c911db8d0a9aca2062e"
+  },
+  {
+   "instance_id": "LaDe-EV/LaDe-EV-D002/high",
+   "dataset": "LaDe-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 393,
+    "orders_dynamic": 94,
+    "vehicles": 29,
+    "stations": 13,
+    "traffic_events": 53,
+    "soc_events": 53
+   },
+   "file": "instances/LaDe-EV__LaDe-EV_LaDe-EV-D002_high.json.gz",
+   "sha256": "0775325ace64ab02f125e18733063d9f7285ef0514effb0fbcaaad03033923a4"
+  },
+  {
+   "instance_id": "LaDe-EV/LaDe-EV-D003/high",
+   "dataset": "LaDe-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 410,
+    "orders_dynamic": 98,
+    "vehicles": 25,
+    "stations": 13,
+    "traffic_events": 53,
+    "soc_events": 51
+   },
+   "file": "instances/LaDe-EV__LaDe-EV_LaDe-EV-D003_high.json.gz",
+   "sha256": "1b4c67804d5e3f9f3bb266dd0c24dd063fe442558ae3d0090e37a6743516aa70"
+  },
+  {
+   "instance_id": "LargeST-Traffic-EV/LargeST-Traffic-EV-D001/high",
+   "dataset": "LargeST-Traffic-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 786,
+    "orders_dynamic": 141,
+    "vehicles": 41,
+    "stations": 17,
+    "traffic_events": 46,
+    "soc_events": 73
+   },
+   "file": "instances/LargeST-Traffic-EV__LargeST-Traffic-EV_LargeST-Traffic-EV-D001_high.json.gz",
+   "sha256": "9625f3807b3d6a35e333b6cfbbfde81d4eab3fc197ab8bbf52f7134348ab622f"
+  },
+  {
+   "instance_id": "LargeST-Traffic-EV/LargeST-Traffic-EV-D002/high",
+   "dataset": "LargeST-Traffic-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 724,
+    "orders_dynamic": 130,
+    "vehicles": 38,
+    "stations": 23,
+    "traffic_events": 52,
+    "soc_events": 72
+   },
+   "file": "instances/LargeST-Traffic-EV__LargeST-Traffic-EV_LargeST-Traffic-EV-D002_high.json.gz",
+   "sha256": "5e280f144dbbac92f0e4d08441a442957294b9bf072c24e6ad498a1514b30ee3"
+  },
+  {
+   "instance_id": "LargeST-Traffic-EV/LargeST-Traffic-EV-D003/high",
+   "dataset": "LargeST-Traffic-EV",
+   "source": "demo",
+   "severity": "high",
+   "summary": {
+    "orders_total": 713,
+    "orders_dynamic": 128,
+    "vehicles": 50,
+    "stations": 20,
+    "traffic_events": 49,
+    "soc_events": 92
+   },
+   "file": "instances/LargeST-Traffic-EV__LargeST-Traffic-EV_LargeST-Traffic-EV-D003_high.json.gz",
+   "sha256": "72d07b3dc13c3ae99f49efde3df4d0fc2caf50548644cf1b8bda2efec3866d87"
+  }
+ ],
+ "logs": null
+}
